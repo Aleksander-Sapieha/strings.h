@@ -30,5 +30,17 @@ int main(void) {
     string_chop_left(&s);
     assert(s.length == 0 && strcmp(s.data, "") == 0);
     string_free(&s);
+
+    s = cstr_to_string("Hello");
+    assert(string_starts_with(&s, 'H'));
+    printf("After checking starts with: " SV_FMT "\n", SV_ARG(s));
+    bool endswitho = string_ends_with(&s, 'o');
+    printf("After checking ends with: " SV_FMT " (endswitho: %d)\n", SV_ARG(s), endswitho);
+    bool containse = string_contains(&s, 'e');
+    printf("After checking contains: " SV_FMT " (containse: %d)\n", SV_ARG(s), containse);
+    printf("After checking equals cstr: " SV_FMT " (equals: %d)\n", SV_ARG(s), string_equals_cstr(&s, "Hello"));
+    assert(string_equals_cstr(&s, "Hello"));
+    printf("After checking equals cstr: " SV_FMT "\n", SV_ARG(s));
+    string_free(&s);
     return 0;
 }
